@@ -5,6 +5,7 @@ title = 'Italy (working title)'
 description = 'Notes from a trip through Italy, written as it happens.'
 excerpt = 'Things I noticed travelling through Italy, starting with the Duomo in Milan.'
 tags = ['italy', 'milan', 'travel']
+place = 'Italy'
 image = 'milan-duomo-facade.jpg'
 +++
 

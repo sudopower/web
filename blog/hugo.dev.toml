@@ -47,3 +47,15 @@ theme = 'terminal'
     name = "Tools"
     url = "/tools.html"
     weight = 30
+
+# Post images live in static/images (served as-is at /images/...). Mounting
+# them into assets as well lets the home cards make small WebP thumbnails
+# from the same files. Declaring an assets mount drops Hugo's default one,
+# so assets/ is listed again first.
+[module]
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+  [[module.mounts]]
+    source = 'static/images'
+    target = 'assets/images'

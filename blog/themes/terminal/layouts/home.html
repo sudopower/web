@@ -8,41 +8,52 @@
 {{- $berlinTags  := slice "berlin" -}}
 {{- $munichTags  := slice "munich" -}}
 
+{{/* The home is tech only: the posts section. Travel is reached through the gate card. */}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+
 <div class="blog-descriptor">
   <span class="descriptor-label">sudopower · posts</span>
   <span class="descriptor-text">{{ site.Params.description }}</span>
 </div>
 
 <div class="posts-grid">
-  {{ range $index, $page := where site.RegularPages "Section" "posts" }}
+  {{ range $index, $page := $posts }}
+  {{- if eq $index 1 }}{{ partial "travel-gate.html" (site.GetPage "/travel") }}{{ end -}}
   {{- $featured := eq $index 0 -}}
-  <a href="{{ $page.RelPermalink }}" class="post-card{{ if $featured }} featured{{ end }}">
+  {{- $size := $page.Params.card | default "s" -}}
+  <a href="{{ $page.RelPermalink }}" class="post-card size-{{ $size }}{{ if $featured }} featured{{ end }}">
 
-    {{ if $page.Params.tags }}
-    <div class="card-tags">
-      {{ range $page.Params.tags }}
-      {{- $tag := . -}}
-      {{- $cls := "tag-default" -}}
-      {{- if in $infraTags $tag }}{{- $cls = "tag-infra" -}}{{ end -}}
-      {{- if in $perfTags  $tag }}{{- $cls = "tag-perf"  -}}{{ end -}}
-      {{- if in $sysTags   $tag }}{{- $cls = "tag-sys"   -}}{{ end -}}
-      {{- if in $factoryTags $tag }}{{- $cls = "tag-factory" -}}{{ end -}}
-      {{- if in $berlinTags  $tag }}{{- $cls = "tag-berlin"  -}}{{ end -}}
-      {{- if in $munichTags  $tag }}{{- $cls = "tag-munich"  -}}{{ end -}}
-      <span class="tag {{ $cls }}">{{ $tag }}</span>
-      {{ end }}
-    </div>
-    {{ end }}
+    {{ partial "card-media.html" $page }}
 
     <div class="card-body">
+      {{ if $featured }}<div class="card-label">Latest</div>{{ end }}
+
+      {{ with $page.Params.tags }}
+      <div class="card-tags">
+        {{ range first 3 . }}
+        {{- $tag := . -}}
+        {{- $cls := "tag-default" -}}
+        {{- if in $infraTags $tag }}{{- $cls = "tag-infra" -}}{{ end -}}
+        {{- if in $perfTags  $tag }}{{- $cls = "tag-perf"  -}}{{ end -}}
+        {{- if in $sysTags   $tag }}{{- $cls = "tag-sys"   -}}{{ end -}}
+        {{- if in $factoryTags $tag }}{{- $cls = "tag-factory" -}}{{ end -}}
+        {{- if in $berlinTags  $tag }}{{- $cls = "tag-berlin"  -}}{{ end -}}
+        {{- if in $munichTags  $tag }}{{- $cls = "tag-munich"  -}}{{ end -}}
+        <span class="tag {{ $cls }}">{{ $tag }}</span>
+        {{ end }}
+      </div>
+      {{ end }}
+
       <div class="card-title">{{ $page.Title }}</div>
 
+      {{ if or $featured (ne $size "s") }}
       {{ if $page.Params.excerpt }}
         <div class="card-excerpt">{{ $page.Params.excerpt }}</div>
       {{ else if $page.Description }}
         <div class="card-excerpt">{{ $page.Description }}</div>
       {{ else if $page.Summary }}
-        <div class="card-excerpt">{{ $page.Summary }}</div>
+        <div class="card-excerpt">{{ $page.Summary | plainify }}</div>
+      {{ end }}
       {{ end }}
 
       <div class="card-meta">

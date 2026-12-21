@@ -3,7 +3,7 @@
   "description": "{{ .Site.Params.description }}",
   "url": "{{ .Permalink }}",
   "posts": [
-    {{ range $index, $post := .Site.RegularPages }}
+    {{ range $index, $post := where .Site.RegularPages "Section" "posts" }}
       {{ if $index }},{{ end }}
       {
         "title": "{{ $post.Title }}",

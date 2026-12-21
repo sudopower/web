@@ -6,6 +6,8 @@ description = 'Experiments with Kafka and Go '
 excerpt = 'Experiments with Kafka and Go to check performance and required configurations'
 tags = ['kafka', 'go', 'performance']
 image = 'images/kafka-logo.png'
+imageFit = 'contain'
+imageBg = '#E6EDF5'
 +++
 
 # Why ?

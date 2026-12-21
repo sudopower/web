@@ -124,29 +124,37 @@ a { color: inherit; }
   text-align: right;
 }
 
-/* post grid */
+/* post grid: four columns, a 44px row unit and row spans give the masonry
+   look while keeping date order; dense packing fills the holes */
+.home-page { --container: 1120px; }
+
 .posts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 44px;
+  grid-auto-flow: dense;
   gap: 14px;
   padding: 24px 0 60px;
 }
 
-/* post card */
+/* post card: picture on top fills what the text leaves */
 .post-card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  min-width: 0;
+  grid-row: span 5;
   text-decoration: none;
   color: inherit;
   position: relative;
   overflow: hidden;
   transition: border-color 0.15s, background 0.15s;
 }
+
+.post-card.size-m { grid-row: span 7; }
+.post-card.size-l { grid-row: span 8; }
 
 /* accent stripe, hidden by default, revealed on hover */
 .post-card::before {
@@ -157,10 +165,11 @@ a { color: inherit; }
   background: var(--accent);
   opacity: 0;
   transition: opacity 0.15s;
+  z-index: 1;
 }
 
 .post-card:hover {
-  border-color: rgba(0, 200, 255, 0.4);
+  border-color: rgba(0, 200, 255, 0.55);
   background: #142540;
 }
 
@@ -168,15 +177,11 @@ a { color: inherit; }
   opacity: 1;
 }
 
-/* featured post: full width, horizontal layout, always-on stripe */
+/* featured (latest) post: two columns, picture left, always-on stripe */
 .post-card.featured {
-  grid-column: 1 / -1;
+  grid-column: span 2;
+  grid-row: span 6;
   flex-direction: row;
-  align-items: flex-start;
-  gap: 32px;
-  border-color: var(--border);
-  background: var(--surface);
-  padding: 24px 28px;
 }
 
 .post-card.featured::before {
@@ -184,24 +189,203 @@ a { color: inherit; }
   width: 3px;
 }
 
-.post-card.featured .card-tags {
-  flex-shrink: 0;
+.post-card.featured .card-media {
+  flex: 0 0 47%;
 }
 
 .post-card.featured .card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
   flex: 1;
-  min-width: 0;
+  padding: 20px 22px;
+  gap: 10px;
 }
 
 .post-card.featured .card-title {
-  font-size: 17px;
+  font-size: 19px;
+  line-height: 1.3;
 }
 
 .post-card.featured .card-excerpt {
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 4;
+}
+
+.card-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ── card picture ── */
+.card-media {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  background: #0A1422;
+}
+
+.card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.card-media.fit-contain img {
+  object-fit: contain;
+  padding: 14px;
+}
+
+.post-card:hover .card-media img:not(.fallback-logo) {
+  transform: scale(1.03);
+}
+
+.card-media.fallback {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 16px;
+}
+
+.fallback-prompt {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--green);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fallback-cursor {
+  width: 8px;
+  height: 14px;
+  background: var(--green);
+}
+
+.card-media .fallback-logo {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  opacity: 0.9;
+}
+
+/* ── travel gate: the one card that leads to travel ── */
+.travel-gate {
+  grid-column: span 2;
+  grid-row: span 11;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid rgba(245, 166, 35, 0.45);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s;
+}
+
+.travel-gate:hover { border-color: var(--amber); }
+
+.gate-collage {
+  flex: 1 1 0;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  background: var(--bg);
+}
+
+.gate-collage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+/* four photos: big left, two small, one wide; fewer photos share the space */
+.gate-collage img:nth-of-type(1) { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+.gate-collage img:nth-of-type(4) { grid-column: 3 / span 2; }
+.gate-collage.n-1 img:nth-of-type(1) { grid-column: 1 / -1; }
+.gate-collage.n-2 img:nth-of-type(2) { grid-column: 3 / span 2; grid-row: 1 / span 2; }
+.gate-collage.n-3 img:nth-of-type(2),
+.gate-collage.n-3 img:nth-of-type(3) { grid-column: 3 / span 2; }
+
+.gate-chip {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  background: rgba(8, 15, 28, 0.9);
+  border: 1px solid rgba(245, 166, 35, 0.45);
+  border-radius: 4px;
+  padding: 4px 9px;
+}
+
+.gate-body {
+  padding: 20px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gate-quote,
+.travel-epigraph blockquote {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-style: italic;
+  color: #F4EBDD;
+  text-wrap: balance;
+}
+
+.gate-quote {
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.gate-source,
+.travel-epigraph figcaption {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.gate-foot {
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  padding-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+
+.gate-desc {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gate-cta {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--amber);
+  white-space: nowrap;
 }
 
 /* ── tags ── */
@@ -209,6 +393,8 @@ a { color: inherit; }
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
+  height: 20px;
+  overflow: hidden;
 }
 
 .tag {
@@ -218,6 +404,7 @@ a { color: inherit; }
   padding: 2px 7px;
   border-radius: 4px;
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .tag-infra            { color: var(--green); background: rgba(47,216,154,.10); border: 1px solid rgba(47,216,154,.25); }
@@ -232,9 +419,10 @@ a { color: inherit; }
 .card-body {
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  flex: 1;
+  gap: 8px;
+  flex: none;
   min-width: 0;
+  padding: 13px 16px 14px;
 }
 
 .card-title {
@@ -243,15 +431,18 @@ a { color: inherit; }
   color: var(--text);
   line-height: 1.35;
   text-wrap: balance;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .card-excerpt {
   font-size: 13px;
   color: var(--muted);
-  line-height: 1.55;
-  flex: 1;
+  line-height: 1.5;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -259,9 +450,9 @@ a { color: inherit; }
 .card-meta {
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--dim);
+  color: var(--muted);
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
   margin-top: auto;
   font-variant-numeric: tabular-nums;
@@ -625,6 +816,10 @@ a { color: inherit; }
 /* ══════════════════════════════════════
    RESPONSIVE
 ══════════════════════════════════════ */
+@media (max-width: 980px) {
+  .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 640px) {
   .blog-container { padding: 0 16px; }
 
@@ -636,15 +831,28 @@ a { color: inherit; }
 
   .descriptor-text { text-align: left; }
 
+  /* phone: one column. Latest first, then the travel gate, then compact
+     rows with a thumbnail on the left */
   .posts-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
-  .post-card.featured {
-    flex-direction: column;
-    gap: 14px;
-    padding: 20px;
-  }
+  .post-card:not(.featured) { flex-direction: row; }
+  .post-card:not(.featured) .card-media { flex: 0 0 112px; min-height: 112px; }
+  .post-card:not(.featured) .card-body { flex: 1; }
+  .post-card:not(.featured) .card-excerpt { display: none; }
+  .post-card:not(.featured) .card-media.fit-contain img { padding: 8px; }
+  .post-card:not(.featured) .fallback-cursor,
+  .post-card:not(.featured) .fallback-logo { display: none; }
+
+  .post-card.featured { flex-direction: column; }
+  .post-card.featured .card-media { flex: none; height: 200px; }
+
+  .gate-collage { flex: none; height: 220px; }
+  .gate-quote { font-size: 18px; }
+
 
   .blog-post {
     padding: 32px 0 60px;
@@ -676,6 +884,12 @@ a { color: inherit; }
   }
 
   .blog-nav-links { gap: 16px; }
+}
+
+/* four nav links do not fit beside the logo on a phone: wrap below it */
+@media (max-width: 480px) {
+  .blog-nav { flex-wrap: wrap; row-gap: 8px; }
+  .blog-nav-links { gap: 14px; flex-wrap: wrap; }
 }
 
 /* ── photo galleries (gallery shortcode) ── */
@@ -720,4 +934,186 @@ a { color: inherit; }
 @media (max-width: 600px) {
   .post-content .gallery-row { flex-direction: column; }
   .post-content .gallery figure { flex: none; }
+}
+
+/* ══════════════════════════════════════
+   TRAVEL (its own section, amber instead of cyan)
+══════════════════════════════════════ */
+.blog-nav-link.nav-travel { color: var(--amber); }
+.travel-page .blog-nav-link.nav-travel {
+  border-bottom: 1px solid var(--amber);
+  padding-bottom: 2px;
+}
+
+.travel-page .post-content h2 { color: var(--amber); }
+.travel-page .post-content blockquote { border-left-color: var(--amber); }
+
+.travel-page:has(.travel-grid) { --container: 1120px; }
+
+.travel-head {
+  padding: 40px 0 32px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 56px;
+  align-items: flex-end;
+}
+
+.travel-intro {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.travel-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.blog-main .travel-title {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #F4EBDD;
+}
+
+.travel-title span { color: #56728F; }
+
+.travel-desc {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 420px;
+}
+
+.travel-desc a,
+.travel-foot a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.travel-epigraph {
+  flex: 1.4 1 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.travel-epigraph blockquote {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.travel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 44px;
+  grid-auto-flow: dense;
+  gap: 14px;
+  padding: 24px 0 32px;
+}
+
+/* photo-first card, caption bar at the bottom */
+.tcard {
+  grid-row: span 6;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s;
+}
+
+.tcard:hover { border-color: var(--amber); }
+.tcard.lead { grid-column: span 2; grid-row: span 9; }
+.tcard.tall { grid-row: span 9; }
+
+.tcard > img,
+.tcard-blank {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tcard-blank { background: #0A1422; }
+
+.tcard-caption {
+  position: relative;
+  background: rgba(8, 15, 28, 0.9);
+  border-top: 1px solid rgba(245, 166, 35, 0.35);
+  padding: 11px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tcard.lead .tcard-caption { padding: 14px 18px 15px; }
+
+.tcard-place {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.tcard-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #F4EBDD;
+}
+
+.tcard.lead .tcard-title { font-size: 19px; }
+
+.tcard-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.travel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 0 0 44px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .travel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .travel-grid { grid-template-columns: 1fr; }
+  .tcard.lead { grid-column: auto; }
+  .blog-main .travel-title { font-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-media img,
+  .post-card,
+  .travel-gate,
+  .tcard { transition: none; }
+  .post-card:hover .card-media img:not(.fallback-logo) { transform: none; }
 }

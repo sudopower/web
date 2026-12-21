@@ -6,6 +6,7 @@ description = 'Folding my unused MacBook Air under my work MacBook Pro and turni
 excerpt = "Most devs barely touch their personal laptop. Mine is now a tiny homelab I never look at: kind cluster today, maybe Photos and Ollama later."
 tags = ['homelab', 'kubernetes', 'infrastructure']
 image = 'images/m1-homelab-hero.jpg'
+card = 'l'
 +++
 
 # Why ?

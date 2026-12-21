@@ -1,0 +1,44 @@
+{{ define "main" }}
+
+<div class="travel-head">
+  <div class="travel-intro">
+    <div class="travel-label">sudopower · travel</div>
+    <h1 class="travel-title"><span>~/</span>travel</h1>
+    <div class="travel-desc">{{ .Description }} The tech posts live on the <a href="{{ "/" | relURL }}">front page</a>.</div>
+  </div>
+  {{ with .Params.epigraph }}
+  <figure class="travel-epigraph">
+    <blockquote>&ldquo;{{ . }}&rdquo;</blockquote>
+    {{ with $.Params.epigraphSource }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+  {{ end }}
+</div>
+
+<div class="travel-grid">
+  {{ range $i, $p := .RegularPages }}
+  {{- $cls := cond (eq $i 0) "lead" (cond (eq $i 1) "tall" "") -}}
+  {{- $img := "" -}}
+  {{- with $p.Params.image }}{{ $img = $p.Resources.Get . }}{{ end -}}
+  {{- $photos := len ($p.Resources.ByType "image") }}
+  <a href="{{ $p.RelPermalink }}" class="tcard {{ $cls }}">
+    {{ with $img }}
+    {{- $t := .Resize (printf "%dx webp q75" (cond (gt .Width 1200) 1200 .Width)) }}
+    <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy" decoding="async">
+    {{ else }}
+    <div class="tcard-blank"></div>
+    {{ end }}
+    <div class="tcard-caption">
+      <div class="tcard-place">{{ with $p.Params.place }}{{ . }} · {{ end }}{{ $p.Date.Format "2006.01" }}</div>
+      <div class="tcard-title">{{ $p.Title }}</div>
+      <div class="tcard-meta">{{ $p.ReadingTime }} min{{ with $photos }} · {{ . }} photos{{ end }}</div>
+    </div>
+  </a>
+  {{ end }}
+</div>
+
+<div class="travel-foot">
+  <a href="{{ "/" | relURL }}">&larr; cd ~/posts (tech)</a>
+  {{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">feed: {{ .RelPermalink }}</a>{{ end }}
+</div>
+
+{{ end }}

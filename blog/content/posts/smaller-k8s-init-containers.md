@@ -6,6 +6,7 @@ description = 'How replacing curlimages/curl with alpine + netcat-openbsd cut ou
 excerpt = 'A small but satisfying change: replacing a curl-based TCP probe with netcat made our Kubernetes init container 65% smaller and the intent instantly obvious.'
 tags = ['kubernetes', 'docker', 'devops', 'optimization']
 image = 'images/wait-probe-size.svg'
+imageBg = '#0d1117'
 +++
 
 We run a [wait-probe](https://github.com/glassflow/wait-probe) init container in our Kubernetes deployments to gate service startup on Postgres and NATS being ready. It was present in two deployments (the API and the operator) each with two init containers (one for Postgres, one for NATS), so four instances in total per cluster.

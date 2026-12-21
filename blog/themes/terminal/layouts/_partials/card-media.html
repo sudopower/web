@@ -1,0 +1,35 @@
+{{- /*
+The picture box of a home card. Fills whatever height the card gives it.
+
+Looks for the post's `image` as a page resource (travel bundles), then as a
+global resource (static/images is mounted into assets/images in hugo.toml, so
+'images/x.png' resolves), and makes an 800px WebP thumbnail. SVGs are used
+as-is. Photos use cover-fit; SVGs default to contain. Override per post with
+`imageFit = 'contain'` and `imageBg = '#E6EDF5'`. No image: a terminal tile
+with the post's file name and the site logo.
+
+@context {page} The post.
+*/ -}}
+{{- $p := . -}}
+{{- $src := $p.Params.image | default "" -}}
+{{- $img := "" -}}
+{{- with $src }}{{ $img = or ($p.Resources.Get .) (resources.Get .) }}{{ end -}}
+{{- $fit := $p.Params.imageFit | default (cond (strings.HasSuffix $src ".svg") "contain" "cover") -}}
+{{- if $src -}}
+<div class="card-media fit-{{ $fit }}"{{ with $p.Params.imageBg }} style="background: {{ . | safeCSS }}"{{ end }}>
+  {{- if and $img (ne $img.MediaType.SubType "svg") -}}
+    {{- $t := $img.Resize (printf "%dx webp q75" (cond (gt $img.Width 800) 800 $img.Width)) }}
+  <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy" decoding="async">
+  {{- else if $img }}
+  <img src="{{ $img.RelPermalink }}" alt="" loading="lazy" decoding="async">
+  {{- else }}
+  <img src="{{ $src | relURL }}" alt="" loading="lazy" decoding="async">
+  {{- end }}
+</div>
+{{- else -}}
+<div class="card-media fallback" aria-hidden="true">
+  <div class="fallback-prompt">$ cat {{ with $p.File }}{{ .ContentBaseName }}{{ else }}post{{ end }}.md</div>
+  <div class="fallback-cursor"></div>
+  <img class="fallback-logo" src="{{ "assets/logo.png" | relURL }}" alt="">
+</div>
+{{- end -}}

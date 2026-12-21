@@ -3,7 +3,7 @@
 <head>
   {{ partial "head.html" . }}
 </head>
-<body class="blog-body">
+<body class="blog-body{{ if .IsHome }} home-page{{ end }}{{ if eq .Section "travel" }} travel-page{{ end }}">
 
   <header class="blog-header">
     <div class="blog-container">
@@ -13,6 +13,9 @@
           {{ range site.Menus.main }}
           <a href="{{ .URL }}" class="blog-nav-link">/{{ .Name | lower }}</a>
           {{ end }}
+          {{- with site.GetPage "/travel" }}{{ if .RegularPages }}
+          <a href="{{ .RelPermalink }}" class="blog-nav-link nav-travel">/travel</a>
+          {{- end }}{{ end }}
         </div>
       </nav>
     </div>

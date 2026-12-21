@@ -46,9 +46,10 @@
         <span class="pnt">{{ .PrevInSection.Title }}</span>
       </a>
       {{ else }}
-      <a href="/" class="post-nav-link">
-        <span class="pnl">← all posts</span>
-        <span class="pnt">Back to index</span>
+      {{- $travel := eq .Section "travel" }}
+      <a href="{{ if $travel }}{{ "travel/" | relURL }}{{ else }}{{ "/" | relURL }}{{ end }}" class="post-nav-link">
+        <span class="pnl">← all {{ if $travel }}travel{{ else }}posts{{ end }}</span>
+        <span class="pnt">Back to {{ if $travel }}~/travel{{ else }}index{{ end }}</span>
       </a>
       {{ end }}
       {{ if .NextInSection }}

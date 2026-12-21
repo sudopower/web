@@ -6,6 +6,7 @@ description = 'Experimenting with OpenTelemetry tracing and Go pprof profiling f
 excerpt = 'Added tracing to the sink component and experimented with Go profiling to understand performance bottlenecks'
 tags = ['go', 'observability', 'performance', 'tracing']
 image = 'images/OTEL tempo trace banner.png'
+card = 'm'
 +++
 
 I've been working on the sink component in clickhouse-etl and decided to add some observability. I wanted to see what was happening under the hood, especially when things slow down or when debugging issues. So I added OpenTelemetry tracing and set up Go profiling with pprof.

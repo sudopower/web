@@ -5,6 +5,9 @@ title = 'Blog Migration'
 description = 'Migrating from WordPress to a static site generator.'
 tags = ['blog', 'hugo', 'migration']
 image = 'images/blog-migration-hero.png'
+imageFit = 'contain'
+imageBg = '#0B1524'
+card = 'l'
 excerpt = 'I decided to migrate my wordpress site from AWS Lightsail to HUGO+Github Pages. I wanted to explain this with a post.'
 +++
 

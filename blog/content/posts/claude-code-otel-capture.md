@@ -6,6 +6,8 @@ description = 'Claude Code exports OTLP traces, logs, and metrics if the env var
 excerpt = 'Claude Code speaks OTLP, but only if you tell it to before the session starts, and only to something already listening. Traces need a beta flag the other exporters do not. A local collector plus a CSV sidecar turns all of it into a self-updating usage log, no manual export step.'
 tags = ['claude-code', 'ai', 'tooling', 'observability', 'otel']
 image = 'images/claude-otel-architecture.svg'
+imageBg = '#0d1117'
+card = 'm'
 +++
 
 > **TL;DR**: Claude Code exports OTLP logs, metrics, and traces if a handful of
