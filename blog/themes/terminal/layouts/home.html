@@ -14,7 +14,7 @@
 </div>
 
 <div class="posts-grid">
-  {{ range $index, $page := site.RegularPages }}
+  {{ range $index, $page := where site.RegularPages "Section" "posts" }}
   {{- $featured := eq $index 0 -}}
   <a href="{{ $page.RelPermalink }}" class="post-card{{ if $featured }} featured{{ end }}">
 

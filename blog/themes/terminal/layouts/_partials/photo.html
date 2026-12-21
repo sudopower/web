@@ -1,0 +1,26 @@
+{{- /*
+Responsive photo from a page resource: WebP at several widths, built by Hugo at
+build time, so the repo keeps only one optimised JPEG per photo.
+
+@context {resource} img    The image resource (from .Page.Resources).
+@context {string}   alt    Alt text.
+@context {string}   sizes  The sizes attribute.
+*/ -}}
+{{- $img := .img -}}
+{{- $srcset := slice -}}
+{{- $largest := "" -}}
+{{- range slice 480 800 1200 1600 2400 -}}
+  {{- if le . $img.Width -}}
+    {{- $r := $img.Resize (printf "%dx webp q78" .) -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $srcset -}}
+  {{- $r := $img.Resize (printf "%dx webp q78" $img.Width) -}}
+  {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+{{- end -}}
+{{- $fallback := $img.Resize (printf "%dx webp q78" (cond (gt $img.Width 1200) 1200 $img.Width)) -}}
+<a class="photo-link" href="{{ $img.RelPermalink }}">
+  <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="{{ .sizes }}"
+       width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+</a>

@@ -677,3 +677,47 @@ a { color: inherit; }
 
   .blog-nav-links { gap: 16px; }
 }
+
+/* ── photo galleries (gallery shortcode) ── */
+.post-content .gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 1.75em 0;
+}
+
+.post-content .gallery-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* each photo's width follows its aspect ratio, so a row shares one height */
+.post-content .gallery figure {
+  flex: var(--ar) 1 0%;
+  min-width: 0;
+  margin: 0;
+}
+
+.post-content .gallery .photo-link {
+  display: block;
+}
+
+.post-content .gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+.post-content .gallery figcaption {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .post-content .gallery-row { flex-direction: column; }
+  .post-content .gallery figure { flex: none; }
+}

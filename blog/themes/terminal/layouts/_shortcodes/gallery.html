@@ -1,0 +1,43 @@
+{{- /*
+Photo rows for a post. One photo per line, "file.jpg | caption", files sitting
+next to the post's index.md. rows="1,2" puts one photo on the first row and two
+on the second. Photos in a row share one height and keep their own shape (no
+cropping), so a portrait and a landscape can sit side by side.
+
+{{< gallery rows="1,2" >}}
+a.jpg | Caption for a
+b.jpg | Caption for b
+c.jpg | Caption for c
+{{< /gallery >}}
+*/ -}}
+{{- $lines := slice -}}
+{{- range split (trim .Inner "\n ") "\n" -}}
+  {{- with trim . " " }}{{ $lines = $lines | append . }}{{ end -}}
+{{- end -}}
+{{- $rows := split (.Get "rows" | default "1") "," -}}
+{{- $i := 0 -}}
+<div class="gallery">
+{{- range $rows -}}
+  {{- $n := int (trim . " ") }}
+  <div class="gallery-row">
+  {{- range seq $n -}}
+    {{- if lt $i (len $lines) -}}
+      {{- $parts := split (index $lines $i) "|" -}}
+      {{- $i = add $i 1 -}}
+      {{- $src := trim (index $parts 0) " " -}}
+      {{- $cap := "" -}}
+      {{- if gt (len $parts) 1 }}{{ $cap = trim (index $parts 1) " " }}{{ end -}}
+      {{- $img := $.Page.Resources.Get $src -}}
+      {{- if not $img }}{{ errorf "gallery: %q not found next to %s" $src $.Page.File.Path }}{{ end }}
+    <figure style="--ar: {{ div (float $img.Width) $img.Height }}">
+      {{ partial "photo.html" (dict "img" $img "alt" $cap "sizes" (printf "(max-width: 600px) 100vw, %dpx" (div 700 $n))) }}
+      {{- with $cap }}
+      <figcaption>{{ . | markdownify }}</figcaption>
+      {{- end }}
+    </figure>
+    {{- end -}}
+  {{- end }}
+  </div>
+{{- end }}
+</div>
+{{- if lt $i (len $lines) }}{{ errorf "gallery in %s: rows=%q fit %d photos, %d listed" $.Page.File.Path ($.Get "rows") $i (len $lines) }}{{ end -}}
