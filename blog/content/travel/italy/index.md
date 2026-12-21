@@ -28,7 +28,7 @@ And it is still not finished, in a way. The Veneranda Fabbrica del Duomo, set up
 
 ### Inside
 
-We went in on a Sunday and caught the 12:30 mass. A choir was singing, and the air carried a sweet, smoky scent I could not place. I looked it up later. Church incense is mostly frankincense, the dried resin of the Boswellia tree, often with a little benzoin or myrrh. Milan even swings it differently: in its own Ambrosian rite, named after a fourth-century bishop, the censer has no lid and goes round in full circles. The cathedral has had a choir since 1402. It also has the largest organ in Italy, built in 1938 with about 15,800 pipes, but in this clip it is the voices doing the work. Here is a little of what we heard.
+We went in on a Sunday and caught the 12:30 mass. A choir was singing, and the air carried a sweet, smoky scent I could not place. I looked it up later. Church incense is mostly frankincense, the dried resin of the Boswellia tree, often with a little benzoin or myrrh. Milan even swings it differently: in its own Ambrosian rite, named after a fourth-century bishop, the censer has no lid and goes round in full circles. The cathedral has had a choir since 1402. It also has the largest organ in Italy, about 15,800 pipes, though it was not played that day. Here is a little of what we heard.
 
 {{< audio src="milan-duomo-mass.m4a" caption="The 12:30 Sunday mass: the choir, as my phone heard it." >}}
 
