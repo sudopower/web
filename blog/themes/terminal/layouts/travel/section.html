@@ -19,7 +19,8 @@
   {{- $cls := cond (eq $i 0) "lead" (cond (eq $i 1) "tall" "") -}}
   {{- $img := "" -}}
   {{- with $p.Params.image }}{{ $img = $p.Resources.Get . }}{{ end -}}
-  {{- $photos := len ($p.Resources.ByType "image") }}
+  {{- $photos := 0 -}}
+  {{- range $p.Resources.ByType "image" }}{{ if not (strings.Contains .Name "-spectrogram.") }}{{ $photos = add $photos 1 }}{{ end }}{{ end }}
   <a href="{{ $p.RelPermalink }}" class="tcard {{ $cls }}">
     {{ with $img }}
     {{- $t := .Resize (printf "%dx webp q75" (cond (gt .Width 1200) 1200 .Width)) }}

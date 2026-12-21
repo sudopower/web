@@ -5,7 +5,8 @@ never shows on the live site before there is something to read.
 
 Data lives on content/travel/_index.md: quote, quoteSource, and optionally
 collage = ['file.jpg', ...] (section resources or assets paths). Without a
-collage it takes up to four photos from the latest travel posts, covers first.
+collage it takes up to four photos from the latest travel posts, covers first
+(files named *-spectrogram.* are audio pictures, not photos, and are skipped).
 
 @context {page} The travel section page, or nil.
 */ -}}
@@ -21,7 +22,7 @@ collage it takes up to four photos from the latest travel posts, covers first.
     {{- $p := . -}}
     {{- $cover := $p.Params.image | default "" -}}
     {{- with $cover }}{{ with $p.Resources.Get . }}{{ $imgs = $imgs | append . }}{{ end }}{{ end -}}
-    {{- range $p.Resources.ByType "image" }}{{ if ne .Name $cover }}{{ $imgs = $imgs | append . }}{{ end }}{{ end -}}
+    {{- range $p.Resources.ByType "image" }}{{ if and (ne .Name $cover) (not (strings.Contains .Name "-spectrogram.")) }}{{ $imgs = $imgs | append . }}{{ end }}{{ end -}}
   {{- end -}}
 {{- end -}}
 {{- $imgs = first 4 $imgs }}
