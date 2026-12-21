@@ -1,6 +1,6 @@
 +++
 date = '2026-12-21T16:00:00+01:00'
-draft = true
+draft = false
 title = 'Italy (working title)'
 description = 'Notes from a trip through Italy, written as it happens.'
 excerpt = 'Things I noticed travelling through Italy, starting with the Duomo in Milan.'
