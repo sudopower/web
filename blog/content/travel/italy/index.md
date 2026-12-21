@@ -25,3 +25,25 @@ milan-duomo-roof-palazzo-reale.jpg | The other way: the Palazzo Reale and the Mu
 {{< /gallery >}}
 
 And it is still not finished, in a way. The Veneranda Fabbrica del Duomo, set up in 1387 to build it, still exists and still looks after it, and while I was there parts of it were being cleaned and repaired: look closely at the front and there is scaffolding tucked in among the spires. The Milanese even have a saying for a job that never ends: it is like the *fabbrica del Duomo*.
+
+### Inside
+
+We went in on a Sunday and caught the 12:30 mass. A choir was singing over what I think was the pipe organ, and the air carried a sweet, smoky scent I could not place. I looked it up later. Church incense is mostly frankincense, the dried resin of the Boswellia tree, often with a little benzoin or myrrh. Milan even swings it differently: in its own Ambrosian rite, named after a fourth-century bishop, the censer has no lid and goes round in full circles. The cathedral has had a choir since 1402, and its organ, built in 1938, has about 15,800 pipes, more than any other in Italy. Here is a little of what we heard.
+
+{{< audio src="milan-duomo-mass.m4a" caption="The 12:30 Sunday mass: choir and organ, as my phone heard it." >}}
+
+Then the windows. There are 55, the oldest from the 1400s. The one I stopped at tells the life of Saint James and was made in the 1560s by Corrado de Mochis, a glassmaker from Cologne. The red balls on gold are the Medici arms, and PIVS IIII is Pope Pius IV, born Giovanni Angelo Medici in Milan, who gave the window in memory of his brother. He was no relation to the Medici of Florence. They let him use their coat of arms anyway.
+
+{{< gallery >}}
+milan-duomo-window.jpg | The Saint James window, 1560s. The red balls on gold are the arms of Pope Pius IV.
+{{< /gallery >}}
+
+How has it kept that colour for four and a half centuries: good glass, or good care? Both. Most of the colour is not painted on. It is metal oxides melted into the glass itself, and that does not fade. The lead and the fired-on detail do wear, so panels still get taken down, cleaned and repaired, and at the start of the Second World War the Fabbrica took out every window before the bombs came.
+
+And then the symmetry again, this time from the inside. Stand at the back and it all lines up: five aisles, 52 pillars, the vault about 45 metres overhead.
+
+{{< gallery >}}
+milan-duomo-nave.jpg | The nave from the back. The painted tracery is on the side-aisle vaults, at the edges of the frame.
+{{< /gallery >}}
+
+Each pillar ends in a ring of niches with a saint in every one. The iron bars crossing the nave are not a later fix: most went in as the church was built, and they still carry load. Now look at the edges of the photo. The stone lacework on the side-aisle vaults is not stone. It is paint, mostly from the 1800s. A whole cathedral of carved marble, and the lace overhead was done with a brush.

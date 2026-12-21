@@ -1,0 +1,16 @@
+{{- /*
+An audio clip that sits next to the post's index.md, with an optional caption.
+
+{{< audio src="clip.m4a" caption="What it sounded like" >}}
+
+preload="none" so the clip downloads only when someone presses play.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $a := .Page.Resources.Get $src -}}
+{{- if not $a }}{{ errorf "audio: %q not found next to %s" $src .Page.File.Path }}{{ end }}
+<figure class="audio-clip">
+  <audio controls preload="none" src="{{ $a.RelPermalink }}"></audio>
+  {{- with .Get "caption" }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>
