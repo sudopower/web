@@ -914,10 +914,10 @@ a { color: inherit; }
 
 /* a photo alone on its row: centred, at most ~80% of the screen tall, so a
    portrait does not take two screens; landscapes still fill the width */
-.post-content .gallery-row:has(> figure:only-child) { justify-content: center; }
 .post-content .gallery figure:only-child {
-  flex: 0 1 calc(80vh * var(--ar));
-  max-width: 100%;
+  flex: none;
+  width: min(100%, calc(80vh * var(--ar)));
+  margin-inline: auto;
 }
 
 .post-content .gallery .photo-link {
