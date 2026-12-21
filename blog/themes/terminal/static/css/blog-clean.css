@@ -1149,3 +1149,43 @@ a { color: inherit; }
   font-size: 12px;
   color: var(--muted);
 }
+
+/* spectrogram above the player; the playhead appears once playback starts */
+.post-content .audio-clip .spectro {
+  position: relative;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.post-content .audio-clip .spectro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.post-content .audio-clip .spectro-head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--p, 0) * 100%);
+  width: 2px;
+  margin-left: -1px;
+  background: #F4EBDD;
+  box-shadow: 0 0 8px rgba(245, 166, 35, 0.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: left 0.25s linear, opacity 0.2s;
+}
+
+.post-content .audio-clip.js .spectro { cursor: pointer; }
+.post-content .audio-clip .spectro[style*="--p"] .spectro-head { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .post-content .audio-clip .spectro-head { transition: none; }
+}

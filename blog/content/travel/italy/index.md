@@ -30,7 +30,7 @@ And it is still not finished, in a way. The Veneranda Fabbrica del Duomo, set up
 
 We went in on a Sunday and caught the 12:30 mass. A choir was singing, and the air carried a sweet, smoky scent I could not place. I looked it up later. Church incense is mostly frankincense, the dried resin of the Boswellia tree, often with a little benzoin or myrrh. Milan even swings it differently: in its own Ambrosian rite, named after a fourth-century bishop, the censer has no lid and goes round in full circles. The cathedral has had a choir since 1402. It also has the largest organ in Italy, about 15,800 pipes, though it was not played that day. Here is a little of what we heard.
 
-{{< audio src="milan-duomo-mass.m4a" caption="The 12:30 Sunday mass: the choir, as my phone heard it." >}}
+{{< audio src="milan-duomo-mass.m4a" spectrogram="milan-duomo-mass-spectrogram.jpg" caption="The 12:30 Sunday mass: the choir, as my phone heard it." >}}
 
 Then the windows. There are 55, the oldest from the 1400s. The one I stopped at tells the life of Saint James and was made in the 1560s by Corrado de Mochis, a glassmaker from Cologne. The red balls on gold are the Medici arms, and PIVS IIII is Pope Pius IV, born Giovanni Angelo Medici in Milan, who gave the window in memory of his brother. He was no relation to the Medici of Florence. They let him use their coat of arms anyway.
 

@@ -1,16 +1,48 @@
 {{- /*
-An audio clip that sits next to the post's index.md, with an optional caption.
+An audio clip that sits next to the post's index.md, with an optional caption
+and an optional spectrogram image drawn above the player.
 
-{{< audio src="clip.m4a" caption="What it sounded like" >}}
+{{< audio src="clip.m4a" spectrogram="clip-spectrogram.jpg" caption="What it sounded like" >}}
 
-preload="none" so the clip downloads only when someone presses play.
+preload="none" so the clip downloads only when someone presses play. With a
+spectrogram, a playhead follows playback and a click on the image seeks there
+(a few lines of script, emitted once per page; without script the image and
+the player still work).
 */ -}}
 {{- $src := .Get "src" -}}
 {{- $a := .Page.Resources.Get $src -}}
-{{- if not $a }}{{ errorf "audio: %q not found next to %s" $src .Page.File.Path }}{{ end }}
-<figure class="audio-clip">
+{{- if not $a }}{{ errorf "audio: %q not found next to %s" $src .Page.File.Path }}{{ end -}}
+{{- $spec := "" -}}
+{{- with .Get "spectrogram" -}}
+  {{- $spec = $.Page.Resources.Get . -}}
+  {{- if not $spec }}{{ errorf "audio: spectrogram %q not found next to %s" . $.Page.File.Path }}{{ end -}}
+{{- end }}
+<figure class="audio-clip{{ if $spec }} has-spectro{{ end }}">
+  {{- with $spec }}
+  {{- $t := .Resize (printf "%dx webp q80" (cond (gt .Width 1400) 1400 .Width)) }}
+  <div class="spectro" aria-hidden="true">
+    <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy" decoding="async">
+    <span class="spectro-head"></span>
+  </div>
+  {{- end }}
   <audio controls preload="none" src="{{ $a.RelPermalink }}"></audio>
   {{- with .Get "caption" }}
   <figcaption>{{ . | markdownify }}</figcaption>
   {{- end }}
 </figure>
+{{- if and $spec (not (.Page.Store.Get "audioSpectroJS")) }}
+{{- .Page.Store.Set "audioSpectroJS" true }}
+<script>
+document.querySelectorAll('.audio-clip.has-spectro:not(.js)').forEach(function (fig) {
+  var a = fig.querySelector('audio'), s = fig.querySelector('.spectro')
+  function draw() { if (a.duration) s.style.setProperty('--p', a.currentTime / a.duration) }
+  ['timeupdate', 'seeked', 'loadedmetadata'].forEach(function (e) { a.addEventListener(e, draw) })
+  s.addEventListener('click', function (e) {
+    var r = s.getBoundingClientRect(), p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
+    function go() { a.currentTime = p * a.duration; a.play() }
+    if (a.duration) go(); else { a.addEventListener('loadedmetadata', go, { once: true }); a.load() }
+  })
+  fig.classList.add('js')
+})
+</script>
+{{- end }}
